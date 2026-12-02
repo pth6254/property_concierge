@@ -1,14 +1,32 @@
 # Property Concierge
 
-사용자가 관심 있는 부동산을 가져와 **가격·자금·권리·미확인 사항을 검토하고 매수 여부를 결정하도록 돕는 부동산 의사결정 플랫폼**이다.
-매물 등록부터 분석·비교·선택 이유·다음 행동·거래 준비 기록을 하나의 매수 케이스로 연결한다.
-현재는 **아파트 매수 의사결정 기반을 강화하는 단계**이며, 독립 모바일 앱은 후속 계획이다.
+**관심 있는 아파트를 등록하면 가격·자금·권리·미확인 사항을 근거와 함께 검토하고, 후보를 비교해 매수 여부를 스스로 결정하도록 돕는 부동산 의사결정 플랫폼**
 
-문서·최근 실행 검증: **2026-10-04**.
-[문서 목록](docs/README.md) · [현재 구현과 다음 작업](docs/project-handoff.md) · [제품 전략](docs/product-strategy.md)
+[![CI](https://github.com/pth6254/property_concierge/actions/workflows/ci.yml/badge.svg)](https://github.com/pth6254/property_concierge/actions/workflows/ci.yml)
+![Kotlin Spring Boot](https://img.shields.io/badge/Kotlin-Spring_Boot-7F52FF?logo=kotlin&logoColor=white)
+![Python FastAPI](https://img.shields.io/badge/Python-FastAPI-009688?logo=fastapi&logoColor=white)
+![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?logo=langchain&logoColor=white)
+![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
+![PostgreSQL + pgvector](https://img.shields.io/badge/PostgreSQL-pgvector-4169E1?logo=postgresql&logoColor=white)
+
+집을 살 때 필요한 정보는 실거래 사이트, 대출 계산기, 등기부, 중개사 설명에 흩어져 있다. 일반 챗봇에 물으면 근거 없는 시세나
+틀린 대출 한도가 그럴듯하게 나온다. 이 프로젝트는 **AI가 대신 결정하지 않고, 확인된 것과 확인되지 않은 것을 구분해 보여 주는 것**에 집중했다.
+
+- **가격은 근거가 있을 때만**: 국토부 실거래 기반 AVM이 같은 단지·면적의 거래가 충분할 때만 참고가를 내고, 부족하면 보류한다.
+  LLM 답변에서 주입하지 않은 숫자가 든 문장은 코드가 자동으로 지운다.
+- **돈 계산은 계산기가**: 대출·취득세·LTV/DSR은 Kotlin 계산 엔진 하나가 화면·챗봇·비교에 같은 값을 낸다. LLM은 계산하지 않는다.
+- **모르는 것은 안전이 아니다**: 미입력·판독 실패·만료된 분석을 0원이나 "문제 없음"으로 바꾸지 않고 "미확인"과 다음 행동으로 남긴다.
 
 > 시세추정은 자동가치산정(AVM) 기반 참고용 분석이며 「감정평가 및 감정평가사에 관한 법률」에 따른 감정평가가 아니다.
 > 자금·세금 계산은 입력 가정에 따른 예상값이며 대출 승인·확정 세액이 아니다. AI는 사용자를 대신해 매수나 계약을 결정하지 않는다.
+
+| 후보별 검토 진행과 다음 행동 | 자금 계산과 시나리오 비교 |
+|---|---|
+| ![후보 검토 화면](docs/portfolio/assets/appraisal-candidate.png) | ![자금 계산 화면](docs/portfolio/assets/simulation.png) |
+
+<sub>화면은 2026-09-08 포트폴리오 검증 때 찍은 것이다. 이후 추가된 기능(변화 알림함, 후보 한 번에 검토 등)은 포함하지 않는다.</sub>
+
+[문서 목록](docs/README.md) · [현재 구현과 다음 작업](docs/project-handoff.md) · [제품 전략](docs/product-strategy.md) · [포트폴리오 발표 자료](docs/portfolio/index.html)
 
 ## 현재 사용자 흐름
 
@@ -51,6 +69,30 @@ flowchart LR
 | 거래 준비 | 선택 후보의 일정·확인자·결과·근거·문제·외부 대기 기록 | [화면 흐름](docs/features/decision.md#navigation) |
 | 변화 알림 | 분석 만료·원본 매물 변경·매물 7일 재확인·같은 단지 새 실거래를 알림함과 메뉴 개수로 안내. 메일·푸시 없음 | [변화 알림함](docs/features/decision.md#notifications) |
 | 운영 | 관리자 권한·준비 상태·큐/실행기 감시·재수집·백업·작업 복구 | [운영](docs/operations.md) |
+
+
+## 설계 원칙
+
+1. **의미 해석은 LLM, 숫자 확정은 코드.** LLM은 사용자 조건 해석·도구 선택·설명만 맡는다. 가격은 AVM, 자금·세금은 Kotlin 계산기가 내고,
+   계산기 연결이 실패해도 LLM이나 다른 수식으로 대체하지 않는다. 출력 가드레일은 [opinion_guard.py](services/intelligence/backend/opinion_guard.py).
+2. **결과의 용도를 구분한다.** AVM 결과는 `market_reference`(시장 비교 가능)·`model_estimate`(ML 참고)·`conditional_scenario`(가정 기반)·`withheld`(보류)로 나뉜다.
+   참고 추정이나 보류 결과는 후보 비교의 시장가격이나 체크리스트 완료에 쓰지 않는다.
+3. **판정 기준은 결과를 보기 전에 고정한다.** 모델 교체 기준을 평가 실행 전에 코드로 커밋하고, 기준을 통과할 때만 서비스 모델을 바꾼다.
+   아파트 AVM은 매달 재학습하며 같은 판정을 다시 거친다.
+4. **자료의 출처와 시점을 섞지 않는다.** 사용자 호가·실거래·AVM 추정·건축물대장 값을 출처와 확인 시각과 함께 저장하고,
+   가격이나 물건 정보가 바뀌면 이전 분석을 지우지 않고 "재검토 필요"로 표시한다.
+
+## 검증 현황
+
+| 영역 | 확인한 것 | 아직 하지 않은 것 |
+|---|---|---|
+| 아파트 AVM | 서울 25개 구, 2025-10~2026-09 월별 롤링 평가 66,762건. 공개 기준(최근 6개월·동일 단지·면적 ±10% 거래 5건 이상) 대상에서 운영 규칙 MAPE **5.48% → CatBoost 혼합 4.91%**, ±10% 적중 88.0% → 91.3%. 판정 기준을 결과 전에 커밋 | 서울 밖 지역, 비아파트 주거 유형, 신고 지연을 재현한 시점 평가 |
+| 자금·세금 계산 | Kotlin 계산 엔진의 고정 회귀 54개 조건, 화면·챗봇·비교의 같은 엔진 호출 | 최신 세법·실제 대출 심사와의 대조 |
+| 서비스 전체 | Python 테스트 약 1,100개, Kotlin 단위·Testcontainers 통합, CI의 브라우저 흐름 12종(등록 → 분석 → 비교 → 변경 재검토) | 프론트엔드 단위 테스트, 실제 발급 권리 문서의 판독 정확도 |
+| 배포 | Docker Compose 운영 구성, 백업·복구·작업 실행기 감시, 운영 오류 보고 코드 | 공개 도메인 HTTPS 상시 운영, 메일 실발송 |
+
+수치의 측정 범위와 원본은 [평가 도구 README](services/intelligence/evaluation/README.md)의 R-APT 절과 [인수인계 문서](docs/project-handoff.md#검증-상태와-경계)에 있다.
+AVM 수치는 공개 기준을 통과한 거래에 대한 오차이며, 보류된 거래를 포함한 전체 정확도나 전국 성능이 아니다.
 
 ## 시스템 구조
 
