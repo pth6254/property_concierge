@@ -5,7 +5,7 @@
 > 사람이 읽는 셋업·기능 설명은 `README.md` 에 있다. 여기에는 **코드를 고칠 때 알아야 할
 > 제약과 함정**만 적는다.
 
-문서 갱신: **2026-11-15**. 9절의 전체 검증 표는 **2026-10-05** 기록이며, 그 뒤 변경은 각 절에 날짜와 함께 적었다.
+문서 갱신: **2026-12-19**. 9절의 전체 검증 표는 **2026-10-05** 기록이며, 그 뒤 변경은 각 절에 날짜와 함께 적었다.
 이어받을 때는 이 파일의 **2-14(현재 AVM 계약) → 8(다음 작업) → 9(최근 검증 범위)**와
 [인수인계 문서](docs/project-handoff.md)를 함께 읽는다. 문서 갱신일을 서비스 재검증일로 해석하지 않는다.
 
@@ -371,18 +371,22 @@ API 변경 시 `web/src/lib/valuation.ts`·`api.ts`·`types.ts`와 `contracts/v1
 `services/platform/src/test/kotlin/kr/propertyconcierge/core/store/ValuationEvidenceIT.kt`, 화면 검사는
 `scripts/verify_valuation_support_browser.cjs`다. 상세 입력·제약은 [적용 계약](docs/features/decision.md#valuation-implementation)을 따른다.
 
-### 2-15. 오류 보고와 보안 헤더의 경계를 유지한다 (2026-11-11)
+### 2-15. 오류 보고와 보안 헤더의 경계를 유지한다 (2026-11-11, 2026-12-19 갱신)
 
 `SENTRY_DSN` 하나로 Spring·Python API·작업 실행기·웹 화면 오류를 보고하며, 비어 있으면 어디서도 초기화하지 않는다.
 - Spring `ErrorReportingResolver`는 응답을 바꾸지 않고(null 반환) 5xx·예상 밖 예외만 보고한다. 4xx(입력·권한·없는 자료)는 보고하지 않는다.
-  자동 설정 `sentry-spring-boot-starter`로 바꾸지 않는다 — 기본값이 4xx `ApiFailure`까지 오류로 보낸다.
+  자동 설정 `sentry-spring-boot-starter`로 바꾸지 않는다 — 기본값이 4xx `ApiFailure`까지 오류로 보낸다. `isSendDefaultPii = false`를 유지한다.
+- Python(API·작업 실행기)은 `api/error_tracking.py` 한 곳에서 초기화한다. **sentry-sdk 3은 `send_default_pii`를 없애고 `data_collection`으로 바꿨다**
+  (옛 옵션을 넘기면 TypeError로 기동 실패 — 2026-12-19 PR #42에서 발견). 3의 기본값은 요청 본문·헤더·쿠키·질의 문자열·사용자 정보·LLM 입출력·DB 쿼리·
+  스택 변수를 모으므로 `data_collection`에서 모두 끈다. 항목을 켜거나 옛 옵션으로 되돌리지 않는다.
+  CI에는 DSN이 없어 기동 경로가 실행되지 않으므로 가짜 DSN으로 실제 init을 하는 `tests/test_error_tracking.py`를 지우지 않는다. sentry 주 버전을 올리면 이 테스트로 먼저 확인한다.
 - 화면 오류는 `/api/client-errors`(Spring)로 보낸다. 브라우저에 Sentry SDK·DSN(`NEXT_PUBLIC_*`)을 두지 않는다. 경로의 ID·질의 문자열과 문구의 이메일을 가리는
   `ErrorReporter.clientRoute`·`clientMessage`를 우회하지 않으며, 요청 본문·쿠키·IP를 보고에 넣지 않는다.
 - 화면 CSP는 `web/next.config.ts`에서 외부 출처를 모두 막는다. 외부 스크립트·이미지·API를 쓰려면 출처를 명시적으로 추가하고, `*`·`https:` 전체 허용을 넣지 않는다.
   nonce 방식으로 바꾸면 모든 화면이 동적 렌더링이 되므로(3-4 영역) 별도 결정 없이 바꾸지 않는다. HSTS는 HTTPS인 운영 Caddy에만 둔다.
 - 운영 알림(`operations-monitor` → `OPS_ALERT_WEBHOOK_URL`)은 연속 확인·마지막 알림 기록으로 중복을 막는다. 웹훅 주소(토큰 포함)를 로그에 남기지 않는다.
 
-회귀는 Kotlin `ErrorReportingTest`·`ClientErrorIT`, Python `tests/test_operational_alerts.py`다. 운영 절차는 [오류 추적·운영 알림](docs/operations.md#administration-오류-추적운영-알림보안-헤더)을 따른다.
+회귀는 Kotlin `ErrorReportingTest`·`ClientErrorIT`, Python `tests/test_error_tracking.py`·`tests/test_operational_alerts.py`다. 운영 절차는 [오류 추적·운영 알림](docs/operations.md#administration-오류-추적운영-알림보안-헤더)을 따른다.
 
 ### 2-16. 공개 전 운영 기본값을 되돌리지 않는다 (2026-11-14)
 

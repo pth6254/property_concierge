@@ -1,51 +1,122 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>부동산 컨시어지 | 프로젝트 포트폴리오</title>
-<style>__STYLES__</style></head><body>
-<header><a class="brand" href="#intro"><i aria-hidden="true"></i>PROPERTY CONCIERGE</a><nav aria-label="슬라이드 이동"><a href="#intro" aria-current="true">01 <span class="nav-text">소개</span></a><a href="#product">02 <span class="nav-text">사용 화면</span></a><a href="#system">03 <span class="nav-text">기능 구조</span></a><a href="#engineering">04 <span class="nav-text">문제 해결</span></a><a href="#evaluation">05 <span class="nav-text">평가</span></a></nav><div class="top-actions"><button id="fullscreen">전체 화면</button><button onclick="window.print()">인쇄 / PDF</button></div></header>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>부동산 컨시어지 | 프로젝트 포트폴리오</title>
+<style>__STYLES__</style>
+</head>
+<body>
+<header><a class="brand" href="#intro"><i aria-hidden="true"></i>PROPERTY CONCIERGE</a>
+<nav aria-label="슬라이드 이동"><a href="#intro" aria-current="true">01 <span class="nav-text">소개</span></a><a href="#product">02 <span class="nav-text">사용 화면</span></a><a href="#system">03 <span class="nav-text">기능 구조</span></a><a href="#engineering">04 <span class="nav-text">문제 해결</span></a><a href="#evaluation">05 <span class="nav-text">평가</span></a></nav>
+<div class="top-actions"><button id="fullscreen">전체 화면</button><button onclick="window.print()">인쇄 / PDF</button></div></header>
 <main class="deck">
-<section class="slide" id="intro" aria-labelledby="title1"><div class="eyebrow"><span>01 / SERVICE & FEATURES</span> 부동산 매수 의사결정 지원</div>
-<div class="hero-grid"><div><h1 id="title1" class="hero-title">탐색부터 거래 준비까지,<br>매수 판단을<br><em>하나의 흐름으로.</em></h1><p class="hero-copy">매수 케이스를 중심으로 탐색·시세·자금·권리를 연결하고,<br>후보 비교와 선택 이후의 거래 준비를 지원합니다.</p><div class="hero-meta"><div><div class="label">대상 사용자 · 해결할 문제</div><p class="small">여러 매물을 검토하는 실수요자·매수자.<br>흩어진 분석 결과 때문에 가격만 보고 판단하거나 필수 확인을 놓치는 문제.</p></div><div><div class="label">프로젝트 구현 범위</div><p class="small">후보 탐색·등록, 시세·자금·권리 분석,<br>비교·다음 행동·거래 준비,<br>법률·세금 상담과 평가 도구.</p></div></div><div class="scope"><span>Next.js · TypeScript</span><span>FastAPI · Python</span><span>LangGraph</span><span>PostgreSQL · pgvector · Redis</span></div></div>
-<div class="hero-art feature-overview"><div class="label">FUNCTIONAL OVERVIEW</div><p class="art-heading">기능을 연결하는 중심,<br>매수 케이스와 후보.</p><div class="overview-step"><span>01</span><div><b>탐색·후보 등록</b><p>예산·지역·면적 → 검토 대상 확보</p></div></div><div class="overview-step"><span>02</span><div><b>후보별 분석</b><p>시세추정 · 자금 시뮬레이션 · 권리 점검</p></div></div><div class="overview-step"><span>03</span><div><b>비교·선택·거래 준비</b><p>미확인 항목 → 선택 근거 → 실행 계획</p></div></div><div class="art-result"><span>보조 기능 · 법률·세금 RAG 상담</span><b>＋</b></div></div></div>
-<footer class="foot"><span>참고용 AVM 분석 · 법률상 감정평가가 아님<br>프로젝트 구현 범위 기준으로 작성. 개인 담당 범위는 별도 확인 후 표기.</span><span class="page-no">PORTFOLIO / 01</span></footer></section>
 
-<section class="slide" id="product" aria-labelledby="title2"><div class="eyebrow"><span>02 / FEATURES IN ACTION</span> 실제 사용 화면</div><h2 id="title2">기능의 출력이,<br>다음 기능의 판단 재료가 됩니다.</h2>
-<div class="screen-grid"><div class="story"><span class="pill">실제 실행 완료 · 제품 화면 캡처</span><ol><li><span>01</span><div><b>시세추정 → 후보 분석 기록</b><p>래미안퍼스티지 84.9㎡를 입력해 시세추정을 실행하고, 분석 결과가 후보에 저장된 것을 확인합니다.</p></div></li><li><span>02</span><div><b>자금 계산 → 후보 비교</b><p>별도 6억원 후보에서 필요 현금·월 상환액을 계산합니다. 취득비용 960만원의 부족을 확인합니다.</p></div></li><li><span>03</span><div><b>조건 변경 → 다음 행동</b><p>재계산으로 자금 경고를 해소한 뒤에도 희망가가 바뀌면 다시 확인할 행동을 안내합니다.</p></div></li></ol><div class="callout">탭으로 실제 결과 화면을 전환하고,<br>클릭하면 원본 크기로 확인할 수 있습니다.</div></div>
-<figure class="browser" style="margin:0"><div class="browser-top"><span class="dots" aria-hidden="true">● ● ●</span><span>실제 서비스 · 분석 완료 화면</span><span>2026.09.08</span></div><div class="tabs" role="tablist" aria-label="실제 화면 선택"><button role="tab" aria-selected="true" data-screen="appraisal">01 AVM 시세</button><button role="tab" aria-selected="false" data-screen="simulation">02 자금 계산</button><button role="tab" aria-selected="false" data-screen="comparison">03 후보 비교</button><button role="tab" aria-selected="false" data-screen="candidate">04 재검토 안내</button></div><div class="viewport" tabindex="0" role="tabpanel" aria-label="실제 AVM 결과 화면, 세로 스크롤 가능"><img id="screen" src="__INITIAL_SCREEN__" alt="실제 AVM을 실행한 뒤 시세추정 결과가 반영된 래미안퍼스티지 84.9㎡ 후보 화면"></div><figcaption class="screen-caption"><span id="screen-caption">AVM 실행 결과 · 실제 실거래 기반 참고 분석이며 감정평가가 아닙니다.</span><button id="zoom">원본 크게 보기 ↗</button></figcaption></figure></div>
-<footer class="foot"><span>실제 계산 엔진 → API → 후보 저장 → 브라우저 재조회 검증. 화면의 금액은 예시이며 실제 매물 호가·대출 승인 결과가 아닙니다.</span><span class="page-no">PORTFOLIO / 02</span></footer></section>
+<section class="slide" id="intro" aria-labelledby="title1">
+<div class="eyebrow"><span>01 / SERVICE & FEATURES</span> 부동산 매수 의사결정 지원</div>
+<div class="hero-grid"><div>
+<h1 id="title1" class="hero-title">근거는 보여주고,<br>결정은 사용자에게.<br><em>아파트 매수 검토 플랫폼.</em></h1>
+<p class="hero-copy">관심 매물을 매수 케이스에 모아 가격·자금·권리를 분석하고,<br>다섯 판단 축의 근거와 빈칸을 보며 후보를 비교·선택합니다.</p>
+<div class="hero-meta">
+<div><div class="label">대상 사용자 · 해결할 문제</div><p class="small">여러 아파트를 검토하는 실수요자.<br>실거래·대출·세금·권리 정보가 흩어져 "무엇을 확인했고 무엇이 비었는지" 보기 어려운 문제.</p></div>
+<div><div class="label">구현 범위</div><p class="small">등록·건축물대장 조회, AVM(CatBoost 혼합),<br>자금·세금 계산, 권리 점검, 판단 축·비교·알림,<br>법령 RAG 상담과 평가·운영 도구.</p></div>
+</div>
+<div class="scope"><span>Kotlin · Spring Boot</span><span>Python · FastAPI · LangGraph</span><span>CatBoost</span><span>Next.js 16 · TypeScript</span><span>PostgreSQL · pgvector · Redis</span></div>
+</div>
+<div class="hero-art feature-overview"><div class="label">FUNCTIONAL OVERVIEW</div><p class="art-heading">기능을 연결하는 중심,<br>매수 케이스와 후보.</p>
+<div class="overview-step"><span>01</span><div><b>탐색·후보 등록</b><p>동네 실거래 탐색 · 주소·건축물대장 확인</p></div></div>
+<div class="overview-step"><span>02</span><div><b>후보별 분석</b><p>AVM 참고가 · 자금·세금 계산 · 권리 점검</p></div></div>
+<div class="overview-step"><span>03</span><div><b>판단·비교·선택</b><p>다섯 판단 축 → 사용자 선택 → 거래 준비</p></div></div>
+<div class="art-result"><span>변경·만료 시 재검토 알림 · 법령 RAG 상담</span><b>＋</b></div>
+</div></div>
+<footer class="foot"><span>참고용 AVM 분석 · 법률상 감정평가가 아님 · 자금·세금은 입력 가정에 따른 예상값<br>프로젝트 구현 범위 기준으로 작성. 개인 담당 범위는 별도 확인 후 표기.</span><span class="page-no">PORTFOLIO / 01</span></footer>
+</section>
 
-<section class="slide" id="system" aria-labelledby="title3"><div class="eyebrow"><span>03 / FUNCTIONAL ARCHITECTURE</span> 기능의 역할과 연결</div><h2 id="title3">매수 케이스를 중심으로,<br>분석·판단·실행을 연결합니다.</h2>
+<section class="slide" id="product" aria-labelledby="title2">
+<div class="eyebrow"><span>02 / FEATURES IN ACTION</span> 실제 사용 화면</div>
+<h2 id="title2">한 기능의 결과가<br>다음 판단의 재료가 됩니다.</h2>
+<div class="screen-grid"><div class="story"><span class="pill">브라우저 검증 중 촬영한 실제 제품 화면</span><ol>
+<li><span>01</span><div><b>동네 탐색 → 후보 저장</b><p>법정동 실거래 통계로 단지를 찾고, 실거래 기준 참고 자금 계산과 함께 케이스에 후보로 저장합니다.</p></div></li>
+<li><span>02</span><div><b>한 번에 검토 → AVM 리포트</b><p>자금 계산과 시세추정을 함께 접수합니다. 참고가 바로 아래에 근거 거래 수·기간·시점 보정과 신고 지연 경고를 표시합니다.</p></div></li>
+<li><span>03</span><div><b>판단 축 → 재검토 알림</b><p>미입력·미확인은 "미확인"으로 남기고, 매물 재확인·분석 만료가 생기면 알림함에서 안내합니다.</p></div></li>
+</ol><div class="callout">탭으로 화면을 전환하고,<br>클릭하면 원본 크기로 확인할 수 있습니다.</div></div>
+<figure class="browser" style="margin:0"><div class="browser-top"><span class="dots" aria-hidden="true">● ● ●</span><span>실제 서비스 화면 · 임시 계정</span><span>2026.11–12</span></div>
+<div class="tabs" role="tablist" aria-label="실제 화면 선택"><button role="tab" aria-selected="true" data-screen="explore">01 동네 탐색</button><button role="tab" aria-selected="false" data-screen="case">02 매수 케이스</button><button role="tab" aria-selected="false" data-screen="avm">03 AVM 리포트</button><button role="tab" aria-selected="false" data-screen="assessment">04 검토 요약</button><button role="tab" aria-selected="false" data-screen="notifications">05 변화 알림</button></div>
+<div class="viewport" tabindex="0" role="tabpanel" aria-label="동네 탐색 화면, 세로 스크롤 가능"><img id="screen" src="__INITIAL_SCREEN__" alt="강남구 역삼동 실거래 통계와 단지 후보를 케이스에 저장하는 동네 탐색 화면"></div>
+<figcaption class="screen-caption"><span id="screen-caption">동네 탐색 · 실거래 집계는 현재 매물 호가가 아니며, 후보 저장 후 시세추정을 진행합니다.</span><button id="zoom">원본 크게 보기 ↗</button></figcaption></figure></div>
+<footer class="foot"><span>임시 계정으로 촬영했고 촬영 후 계정은 삭제했습니다. AVM 리포트는 실제 실거래·모델 실행 결과, 나머지는 가상 거래입니다. 금액은 예시이며 실제 매물 호가·대출 승인 결과가 아닙니다.</span><span class="page-no">PORTFOLIO / 02</span></footer>
+</section>
+
+<section class="slide" id="system" aria-labelledby="title3">
+<div class="eyebrow"><span>03 / FUNCTIONAL ARCHITECTURE</span> 기능의 역할과 연결</div>
+<h2 id="title3">매수 케이스를 중심으로,<br>분석·판단·실행을 연결합니다.</h2>
 <div class="feature-layout"><div class="feature-main">
-<div class="feature-row intake-row"><div class="feature-node"><span class="feature-tag">탐색</span><h3>동네·단지 탐색</h3><p>지역·예산·면적 조건<br>→ 실거래 통계·단지 후보</p></div><div class="feature-node"><span class="feature-tag">등록</span><h3>후보 직접 등록</h3><p>주소·유형·면적·희망가<br>→ 검토할 부동산 후보</p></div><div class="feature-node"><span class="feature-tag">목표</span><h3>매수 조건 관리</h3><p>예산·목적·관심 지역<br>→ 후보를 검토할 기준</p></div></div>
+<div class="feature-row intake-row">
+<div class="feature-node"><span class="feature-tag">탐색</span><h3>동네·단지 탐색</h3><p>시·도 → 구 → 법정동<br>→ 실거래 통계·단지 후보</p></div>
+<div class="feature-node"><span class="feature-tag">등록</span><h3>후보 등록</h3><p>주소 확인·건축물대장 면적<br>→ 동·호·전용면적 기준 보존</p></div>
+<div class="feature-node"><span class="feature-tag">목표</span><h3>공통 매수 조건</h3><p>예산·보유 현금·월 상환 한도<br>→ 모든 후보의 비교 기준</p></div>
+</div>
 <div class="feature-arrow" aria-label="검토 대상으로 연결">↓ <span>관심 지역·후보·매수 조건을 한 케이스에 관리</span></div>
-<div class="case-hub"><div><span class="feature-tag">중심 기능</span><h3>매수 케이스 · 후보 관리</h3></div><p>후보별 분석 기록 · 체크리스트 · 최신성 · 선택 근거</p></div>
-<div class="feature-arrow" aria-label="후보별 분석 실행">↓ <span>선택한 후보의 조건으로 분석 → 결과를 후보에 저장</span></div>
-<div class="feature-row analysis-row"><div class="feature-node"><span class="feature-tag">가격 판단</span><h3>AVM 시세추정</h3><p>주소·면적 + 실거래<br>→ 추정 시세·리포트</p></div><div class="feature-node"><span class="feature-tag">자금 판단</span><h3>자금 시뮬레이션</h3><p>매수가·대출·보유 현금<br>→ 필요 현금·상환 부담</p></div><div class="feature-node"><span class="feature-tag">위험 확인</span><h3>권리관계 점검</h3><p>등기부·건축물대장 PDF<br>→ 위험 등급·확인 항목</p></div></div>
-<div class="feature-arrow" aria-label="분석 결과를 의사결정에 반영">↓ <span>가격·자금·권리 결과와 미확인 항목을 함께 검토</span></div>
-<div class="decision-chain"><div><b>후보 비교·다음 행동</b><p>누락·만료·위험 → 재확인</p></div><span aria-hidden="true">→</span><div><b>최종 후보 선택</b><p>선택 근거 저장</p></div><span aria-hidden="true">→</span><div><b>거래 실행 계획</b><p>계약·잔금 준비 작업 18개</p></div></div>
-</div><aside class="feature-side"><div class="feature-side-card"><span class="feature-tag">분석 실행 보조</span><h3>AI 컨시어지</h3><p>자연어로 지역 조건을 정리하고 선택한 후보의 AVM 실행을 연결합니다.</p><div class="feature-boundary">현재 연결: 지역 탐색·AVM<br>자금·권리는 전용 화면에서 실행</div></div><div class="feature-side-card"><span class="feature-tag">거래 지식 보조</span><h3>법률·세금 상담</h3><p>질문 → 관련 문서 검색·조건부 계산 도구 → 근거와 계산 결과를 포함한 답변.</p><div class="feature-boundary">상담 답변은 후보 선택·계약 승인을 자동 확정하지 않습니다.</div></div><div class="feature-foundation"><b>공통 기반</b><p>인증·소유권 확인 / 분석 이력<br>작업 진행 상태 / 평가·검증</p><small>Next.js · FastAPI · LangGraph<br>PostgreSQL / pgvector · Redis</small></div></aside></div>
-<footer class="foot"><span>연결선은 기능 간 정보 전달을 뜻합니다. 각 분석은 사용자 요청으로 실행하며, 전체 거래 과정이 자동 수행되는 것은 아닙니다.</span><span class="page-no">PORTFOLIO / 03</span></footer></section>
-
-<section class="slide" id="engineering" aria-labelledby="title4"><div class="eyebrow"><span>04 / FEATURE RELIABILITY</span> 핵심 문제 해결</div><h2 id="title4">기능의 경계를 나누고,<br>연결 지점의 오류를 해결했습니다.</h2>
-<div class="problem-grid"><article class="problem"><div class="num">01 · 분석</div><h3>시세·자금 계산과<br>설명 생성의 책임 분리</h3><dl><dt>문제</dt><dd>LLM이 만들어낸 숫자가 실제 계산 결과와 다르면 가격 판단 자체가 흔들립니다.</dd><dt>기술적 판단</dt><dd>가격·세금은 계산 로직으로 산출하고, LLM 출력은 허용 수치와 대조합니다. AVM 내부 만원 단위는 후보 저장 시 원으로 변환합니다.</dd></dl><div class="evidence">수치 가드 + 단위 변환 회귀 검증<br>자금 저장의 월 상환액·DSR 참조 위치 오류도 수정.<code>backend/opinion_guard.py<br>api/case_db.py · candidate_funding.py</code></div></article>
-<article class="problem"><div class="num">02 · 판단</div><h3>분석 결과와<br>검토 완료 상태의 분리</h3><dl><dt>문제</dt><dd>계산을 끝냈더라도 현금이 부족하거나 가격이 바뀌었다면 매수 준비가 끝난 상태는 아닙니다.</dd><dt>기술적 판단</dt><dd>분석 상태와 판단 기준을 분리합니다. 자금 부족·상환 부담·자료 누락·만료를 다음 행동으로 만들고, 재계산하면 다시 평가합니다.</dd></dl><div class="evidence">실제 계산·저장·재조회 + 고정 상태 평가<br>가격이 바뀌면 자금 재검토 안내가 남는지 확인.<code>candidate_next_actions.py<br>tests/test_candidate_funding.py</code></div></article>
-<article class="problem"><div class="num">03 · 실행</div><h3>분석 실행부터<br>후보 저장까지의 연결</h3><dl><dt>문제</dt><dd>의도 분류 지연은 실행을 막고, 폼 재생성 시 전달값 삭제는 후보 자동 채움을 지웠습니다.</dd><dt>기술적 판단</dt><dd>명확한 AVM 실행 명령은 규칙으로 처리하고 작업 진행을 폴링합니다. 전달값은 페이지 이탈 시 정리해 입력을 유지합니다.</dd></dl><div class="evidence">Docker 브라우저에서 흐름 재현·수정·재검증<br>RAG 생성 실패는 계산·근거 자료로 폴백.<code>graphs/concierge_graph.py<br>app/simulation/page.tsx</code></div></article></div>
-<div class="note-strip">출처 표시와 수치 검증만으로 문장 전체의 의미가 검증되지는 않습니다. 답변의 법적 해석·근거 적합성은 별도 평가 대상으로 남겼습니다.</div>
-<footer class="foot"><span>구현 코드와 재현 기록을 기준으로 정리한 기술적 판단. 확인하지 않은 정확도 향상률이나 사용자 성과는 포함하지 않았습니다.</span><span class="page-no">PORTFOLIO / 04</span></footer></section>
-
-<section class="slide" id="evaluation" aria-labelledby="title5"><div class="eyebrow"><span>05 / VALIDATION METHOD & NEXT STEPS</span> 검증 방식 · 개선 계획</div><h2 id="title5">기대 결과와 실제 동작을 대조하고,<br>검증 범위를 단계적으로 넓힙니다.</h2>
-<div class="validation-layout"><div class="validation-column"><h3 class="validation-heading"><span>DONE</span> 어떤 방식으로 검증했나</h3>
-<article class="validation-item"><div class="validation-item-head"><b>01 · API와 저장 결과 대조</b><span class="validation-badge">회귀 테스트 806개 통과</span></div><p>격리된 PostgreSQL·Redis에서 API를 호출한 뒤 저장값을 재조회했습니다. 소유권 격리, 실패 시 롤백, 계산 결과와 후보 저장값의 일치를 검사했습니다.</p></article>
-<article class="validation-item"><div class="validation-item-head"><b>02 · 고정 입력과 정답 비교</b><span class="validation-badge">고정·가상 평가 33개 통과</span></div><p>의사결정 9개 시나리오·21개 상태를 고정 시각으로 재생해 예상 경고와 비교했습니다. 계산기 16개는 수기·회귀 기대값과, AVM 1개는 가상 홀드아웃으로 평가했습니다.</p></article>
-<article class="validation-item"><div class="validation-item-head"><b>03 · 검색 근거의 적중 확인</b><span class="validation-badge">시드 검색 7개 사례</span></div><p>질문별 정답 문서 제목을 지정하고 검색 상위 4개와 대조했습니다. Recall@4 1.00·MRR@4 0.786이며, 실제 답변의 인용 적합성 통과율은 아직 미확정입니다.</p></article>
-<article class="validation-item"><div class="validation-item-head"><b>04 · 실제 브라우저에서 재현</b><span class="validation-badge">AVM·자금 연결 확인</span></div><p>실제 엔진으로 입력 → 계산 → 후보 저장 → 새로고침을 확인했습니다. 자금 보완 후 경고 해소와 희망가 변경 후 재검토 안내도 검사했습니다.</p></article>
-</div><aside class="validation-column validation-future"><h3 class="validation-heading"><span>NEXT</span> 앞으로 무엇을 개선하나</h3>
-<article class="validation-item"><div class="validation-item-head"><b>01 · 독립적인 정답셋 확보</b></div><p>계산 결과를 공신력 있는 자료·외부 계산 결과와 대조하고 기준일을 기록합니다. AVM은 지역·기간·매칭 수준별 실거래를 분리해 전체 파이프라인의 오차와 미추정률을 평가합니다.</p></article>
-<article class="validation-item"><div class="validation-item-head"><b>02 · 실제 검색·대화 품질 평가</b></div><p>운영 코퍼스와 실제 모델로 다중 턴 대화를 반복 실행합니다. 문장별 근거 적합성·계산 설명·질문 보완을 사람 평가와 함께 확인하고, 지연·실패·폴백 비율도 측정합니다.</p></article>
-<article class="validation-item"><div class="validation-item-head"><b>03 · 거래 전체 흐름 검증</b></div><p>권리 PDF 업로드 → 위험 확인 → 후보 비교·선택 → 실행 계획까지 브라우저 검증을 확장합니다. 후보 변경·분석 만료·실패 복구 상황에서도 정보가 올바르게 이어지는지 확인합니다.</p></article>
-<article class="validation-item"><div class="validation-item-head"><b>04 · 변경 전후 품질 추적</b></div><p>기존 자동 고정 평가에 브라우저·실제 모델 평가를 별도 단계로 추가합니다. 데이터·프롬프트·모델 버전별 결과를 비교하고 품질 저하를 감지할 기준을 정합니다.</p></article>
+<div class="case-hub"><div><span class="feature-tag">중심 기능</span><h3>매수 케이스 · 후보 관리</h3></div><p>분석 기록 · 체크리스트 · 원본 변경/만료 재검토 · 변화 알림</p></div>
+<div class="feature-arrow" aria-label="후보별 분석 실행">↓ <span>후보 조건으로 분석 → 입력 지문과 함께 후보에 저장</span></div>
+<div class="feature-row analysis-row">
+<div class="feature-node"><span class="feature-tag">가격 판단</span><h3>AVM 참고가</h3><p>실거래 비교 + CatBoost 혼합<br>→ 근거 부족 시 가격 보류</p></div>
+<div class="feature-node"><span class="feature-tag">자금 판단</span><h3>자금·세금 계산</h3><p>Kotlin 고정 수식 계산기<br>→ 필요 현금·상환·DSR</p></div>
+<div class="feature-node"><span class="feature-tag">위험 확인</span><h3>권리관계 점검</h3><p>등기부 PDF 텍스트·규칙<br>→ 위험 신호·판독 실패 구분</p></div>
+</div>
+<div class="feature-arrow" aria-label="분석 결과를 의사결정에 반영">↓ <span>적합성·가격성·자금성·위험성·실행성의 근거·기준일·빈칸</span></div>
+<div class="decision-chain"><div><b>판단 축·후보 비교</b><p>미확인은 미확인으로</p></div><span aria-hidden="true">→</span><div><b>사용자 선택</b><p>선택·제외 이유 저장</p></div><span aria-hidden="true">→</span><div><b>거래 준비 계획</b><p>계약·잔금 작업 18개</p></div></div>
+</div>
+<aside class="feature-side">
+<div class="feature-side-card"><span class="feature-tag">분석 실행 보조</span><h3>AI 컨시어지</h3><p>자연어 조건을 해석해 지역 탐색·AVM·자금 계산을 같은 서버 경로로 실행합니다.</p><div class="feature-boundary">권리 점검은 PDF 업로드 화면에서 실행<br>로그인 필수 · 기능별 하루 한도</div></div>
+<div class="feature-side-card"><span class="feature-tag">거래 지식 보조</span><h3>법률·세금 상담</h3><p>법령 RAG 검색과 Kotlin 계산 도구로 근거·계산 결과를 포함해 답합니다.</p><div class="feature-boundary">LLM 출력의 근거 없는 숫자 문장은 자동 삭제합니다.</div></div>
+<div class="feature-foundation"><b>공통 기반</b><p>Spring: 인증·저장·권한·계산<br>Python: AI·데이터(내부 전용)<br>Redis Stream: 별도 작업 실행기</p><small>Kotlin · Spring Boot · FastAPI · LangGraph<br>PostgreSQL / pgvector · Redis · Next.js</small></div>
 </aside></div>
-<div class="validation-bottom"><p>현재 확인한 것은 <strong>구현 동작과 제한된 평가셋의 일치</strong>입니다. 실거래 AVM 정확도·대화 전체 품질·매수 성과를 보장하는 수치가 아닙니다.</p><button class="evidence-button" id="sources">검증 근거·상세 수치 ↗</button></div>
-<footer class="foot"><span>2026.09.08 KST 기준 · 33개 평가에는 시드 검색 7개가 포함됩니다. Recall 평균은 정답 문서가 없는 사례를 제외합니다.<br>개선 계획은 향후 과제이며 완료된 검증과 구분합니다. 은행 심사·계약 체결은 외부 절차입니다.</span><span class="page-no">PORTFOLIO / 05</span></footer></section>
-</main><div class="slide-controls" aria-label="발표 제어"><button id="prev" aria-label="이전 슬라이드">←</button><span id="position" aria-live="polite">01 / 05</span><button id="next" aria-label="다음 슬라이드">→</button></div>
+<footer class="foot"><span>연결선은 기능 간 정보 전달을 뜻합니다. 각 분석은 사용자 요청으로 실행하며, 조회만으로 새 분석이나 선택 변경이 일어나지 않습니다.</span><span class="page-no">PORTFOLIO / 03</span></footer>
+</section>
+
+<section class="slide" id="engineering" aria-labelledby="title4">
+<div class="eyebrow"><span>04 / FEATURE RELIABILITY</span> 핵심 문제 해결</div>
+<h2 id="title4">틀린 값을 확신 있게 보여주지 않도록,<br>기준과 경계를 먼저 고정했습니다.</h2>
+<div class="problem-grid">
+<article class="problem"><div class="num">01 · 가격 모델</div><h3>결과를 보기 전에 정한<br>기준으로만 모델 채택</h3>
+<dl><dt>문제</dt><dd>두 기간 평가의 결론이 서로 뒤집혀, 결과를 보고 기준을 고르면 원하는 결론을 만들 수 있었습니다.</dd>
+<dt>기술적 판단</dt><dd>채택 기준을 롤링 평가 전에 코드로 커밋하고 12개월로 판정합니다. 운영에서도 매달 재학습해 통과할 때만 교체합니다.</dd></dl>
+<div class="evidence">MAPE 운영 규칙 5.48% → 혼합 4.91% (서울 66,762건)<br>첫 판정은 용산구 기준 미달로 미승인했습니다.<code>evaluation/rolling_avm.py<br>tools/retrain_apartment_avm.py</code></div></article>
+<article class="problem"><div class="num">02 · 판단</div><h3>미확인을 안전으로<br>바꾸지 않는 공통 계약</h3>
+<dl><dt>문제</dt><dd>계산이 끝났어도 현금이 부족하거나 문서 판독이 실패했다면 검토가 끝난 상태가 아닙니다.</dd>
+<dt>기술적 판단</dt><dd>요약과 비교가 같은 판단 축 평가를 씁니다. 판독 실패·만료·ML 참고 추정은 시장가격 비교와 체크리스트 완료에서 제외합니다.</dd></dl>
+<div class="evidence">원본 변경 시 이전 근거를 보존하고 재검토<br>Kotlin 저장 경로에서도 같은 제한을 강제합니다.<code>case_decision_assessment.py<br>CaseStore.linkAnalysis</code></div></article>
+<article class="problem"><div class="num">03 · 운영</div><h3>평가 경로와 운영 경로의<br>차이를 실측으로 확인</h3>
+<dl><dt>문제</dt><dd>공시가격 변수 추가 후 반포자이 84㎡ 추정이 최근 실거래보다 8~15% 낮게 나왔습니다.</dd>
+<dt>기술적 판단</dt><dd>추적 결과 운영 조회에서 지번이 빠져 변수가 전부 결측이었습니다. 학습·운영 입력을 맞추고 층 미입력 가정을 근거에 남겼습니다.</dd></dl>
+<div class="evidence">수정 후 같은 조건 추정 50.4억 · 실거래 50.5억<br>sentry 3의 운영 전용 기동 실패도 회귀로 고정.<code>valuation/apartment_avm.py<br>tests/test_error_tracking.py</code></div></article>
+</div>
+<div class="note-strip">자금·세금 수치는 Kotlin 계산기 하나가 원본이며 LLM이 계산하지 않습니다. 답변의 법적 해석·근거 적합성은 별도 평가 대상으로 남겼습니다.</div>
+<footer class="foot"><span>구현 코드와 재현·평가 기록을 기준으로 정리했습니다. 확인하지 않은 정확도 향상률이나 사용자 성과는 포함하지 않았습니다.</span><span class="page-no">PORTFOLIO / 04</span></footer>
+</section>
+
+<section class="slide" id="evaluation" aria-labelledby="title5">
+<div class="eyebrow"><span>05 / VALIDATION METHOD & NEXT STEPS</span> 검증 방식 · 개선 계획</div>
+<h2 id="title5">기대 결과와 실제 동작을 대조하고,<br>검증 범위를 단계적으로 넓힙니다.</h2>
+<div class="validation-layout"><div class="validation-column"><h3 class="validation-heading"><span>DONE</span> 어떤 방식으로 검증했나</h3>
+<article class="validation-item"><div class="validation-item-head"><b>01 · 저장·권한·롤백 대조</b><span class="validation-badge">Kotlin 61+33 · Python 1,285</span></div><p>Testcontainers와 격리 DB(real_estate_test·Redis 15)에서 실제 Spring을 띄워 소유권 격리·롤백·계산 결과와 후보 저장값의 일치를 검사했습니다.</p></article>
+<article class="validation-item"><div class="validation-item-head"><b>02 · AVM 시간 분할 평가</b><span class="validation-badge">12개월 롤링 66,762건</span></div><p>매달 과거 거래로만 다시 학습해 다음 달을 예측했습니다. 산출률·MAPE·±10% 적중·편향·지역별 악화와 85% 참고 구간의 실제 적중을 함께 봅니다.</p></article>
+<article class="validation-item"><div class="validation-item-head"><b>03 · 실제 브라우저 흐름</b><span class="validation-badge">CI 브라우저 흐름 12종</span></div><p>등록 → 분석 → 판단 축 → 비교·선택 → 변경 재검토 → 복원과 알림·한 번에 검토를 실제 API·실행기를 띄운 CI에서 재현합니다.</p></article>
+<article class="validation-item"><div class="validation-item-head"><b>04 · 운영 절차 리허설</b><span class="validation-badge">복구 리허설 건수 일치</span></div><p>DB 이미지 교체 전후 백업·복원 건수를 대조했습니다. main 병합은 CI 3종 통과를 필수로 하고, 운영 전용 설정 경로는 별도 회귀로 고정합니다.</p></article>
+</div>
+<aside class="validation-column validation-future"><h3 class="validation-heading"><span>NEXT</span> 앞으로 무엇을 개선하나</h3>
+<article class="validation-item"><div class="validation-item-head"><b>01 · 신고 지연을 재현한 평가</b></div><p>예측 시점에 실제로 수집돼 있던 거래만 쓰는 평가를 최초 수집 시각 기록으로 진행하고, 서울 밖 지역으로 넓힙니다.</p></article>
+<article class="validation-item"><div class="validation-item-head"><b>02 · 문서·대화 품질 평가</b></div><p>실제 발급 권리 문서의 판독 정확도와 다중 턴 대화의 근거 적합성을 사람 평가와 함께 측정합니다.</p></article>
+<article class="validation-item"><div class="validation-item-head"><b>03 · 공개 배포</b></div><p>도메인 HTTPS, 메일 도메인 인증, OAuth 실도메인, 오류 추적·알림 실수신, 백업의 서버 밖 보관을 적용하고 확인합니다.</p></article>
+<article class="validation-item"><div class="validation-item-head"><b>04 · 유형 확대</b></div><p>오피스텔·연립 등은 유형별 자료와 정답셋을 확보한 순서로 기준·평가를 만든 뒤에만 가격을 공개합니다.</p></article>
+</aside></div>
+<div class="validation-bottom"><p>현재 수치는 <strong>서울 아파트 시간 분할 평가와 구현 동작의 일치</strong>입니다. 전국 AVM 정확도·대화 전체 품질·매수 성과를 보장하지 않습니다.</p><button class="evidence-button" id="sources">검증 근거·상세 수치 ↗</button></div>
+<footer class="foot"><span>2026.12.19 기준 · 테스트 수치는 2026-11-15 로컬 기록, AVM 평가는 2026-10-12 기록입니다.<br>개선 계획은 향후 과제이며 완료된 검증과 구분합니다. 은행 심사·계약 체결은 외부 절차입니다.</span><span class="page-no">PORTFOLIO / 05</span></footer>
+</section>
+</main>
+<div class="slide-controls" aria-label="발표 제어"><button id="prev" aria-label="이전 슬라이드">←</button><span id="position" aria-live="polite">01 / 05</span><button id="next" aria-label="다음 슬라이드">→</button></div>
 <dialog id="modal"><div class="modal-head"><b id="modal-title">실제 사용 화면</b><button id="close">닫기 ×</button></div><div class="modal-body" id="modal-body"></div></dialog>
-<script>__SCRIPT__</script></body></html>
+<script>__SCRIPT__</script>
+</body>
+</html>
