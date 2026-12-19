@@ -8,9 +8,9 @@ const page=await browser.newPage({viewport:{width:1440,height:900}});const error
 await page.goto(pathToFileURL(path.join(__dirname, 'index.html')).href);await page.evaluate(()=>document.fonts.ready);
 assert.equal(await page.locator('.slide').count(),5);
 for(const id of ['intro','product','system','engineering','evaluation']){await page.locator('#'+id).screenshot({path:path.join(output,`${id}.png`)});}
-assert.equal(await page.locator('[data-screen]').count(),4);
+assert.equal(await page.locator('[data-screen]').count(),5);
 assert.ok(await page.locator('.problem dd').first().evaluate(e=>parseFloat(getComputedStyle(e).fontSize)>=17));
-for(const name of ['explore','case','assessment','notifications']){
+for(const name of ['explore','case','avm','assessment','notifications']){
   await page.locator(`[data-screen=${name}]`).click();
   assert.equal(await page.locator(`[data-screen=${name}]`).getAttribute('aria-selected'),'true');
   await page.locator('#screen').evaluate(image=>image.decode());

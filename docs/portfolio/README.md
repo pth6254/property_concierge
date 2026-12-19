@@ -49,11 +49,12 @@ AI 컨시어지와 법률·세금 상담은 보조 기능으로 구분하고, �
 |---|---|---|
 | 동네 탐색 | `assets/explore.png` | `verify_service_quality_browser.cjs` · 2026-11-01 (가상 거래) |
 | 매수 케이스 | `assets/case.png` | UX 안전장치 브라우저 검증 · 2026-11-01 (한 번에 검토·다음 행동) |
+| AVM 리포트 | `assets/avm-report.png` | 2026-12-19 로컬 서비스에서 래미안퍼스티지 84.9㎡ 실제 실행(`market_reference`, 근거 8건). 촬영 후 임시 계정 삭제 |
 | 검토 요약 | `assets/assessment.png` | `verify_decision_assessment_browser.cjs` · 2026-11-14 (다섯 판단 축) |
 | 변화 알림 | `assets/notifications.png` | `verify_notifications_browser.cjs` · 2026-11-14 (390px 모바일, 가운데 표시) |
 
 `evaluation-results/`의 검증 산출물을 복사했다. 임시 계정(`@example.com`)과 가상 자료이며 검증 후 계정은 삭제됐다.
-시세추정 아파트 결과 화면은 새로 촬영하지 않았다. 교체할 때는 같은 검증 스크립트로 다시 찍어 이 표를 갱신한다.
+AVM 리포트는 실제 실거래·모델 결과이므로 다시 찍으면 금액이 달라진다. 교체할 때는 촬영일·결과 종류를 이 표와 근거 팝업에 함께 갱신한다.
 
 저장소 루트의 PowerShell에서:
 

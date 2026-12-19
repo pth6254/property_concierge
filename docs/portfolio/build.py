@@ -13,7 +13,7 @@ def data_url(path: Path, mime: str) -> str:
 
 def build() -> Path:
     files = {"explore": "explore", "case": "case",
-             "assessment": "assessment", "notifications": "notifications"}
+             "avm": "avm-report", "assessment": "assessment", "notifications": "notifications"}
     screens = {name: data_url(FOLDER / f"assets/{filename}.png", "image/png")
                for name, filename in files.items()}
     font = data_url(ROOT / "web/src/app/fonts/PretendardVariable.woff2", "font/woff2")
