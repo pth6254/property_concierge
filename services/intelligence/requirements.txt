@@ -30,7 +30,7 @@ uvicorn==0.54.0
 websockets==17.4
 
 # ── 관측성 (선택 — SENTRY_DSN 설정 시에만 활성화) ────────────────
-sentry-sdk[fastapi]==2.74.0
+sentry-sdk[fastapi]==3.0.2
 
 # ── LangChain ────────────────────────────────────────────────
 langchain==1.4.9
