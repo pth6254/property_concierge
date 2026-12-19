@@ -12,15 +12,15 @@ def data_url(path: Path, mime: str) -> str:
 
 
 def build() -> Path:
-    files = {"appraisal": "appraisal-candidate", "simulation": "simulation",
-             "comparison": "comparison", "candidate": "candidate"}
+    files = {"explore": "explore", "case": "case",
+             "assessment": "assessment", "notifications": "notifications"}
     screens = {name: data_url(FOLDER / f"assets/{filename}.png", "image/png")
                for name, filename in files.items()}
     font = data_url(ROOT / "web/src/app/fonts/PretendardVariable.woff2", "font/woff2")
     html = (FOLDER / "src/index.template.html").read_text(encoding="utf-8")
     html = html.replace("__STYLES__", (FOLDER / "src/styles.css").read_text(encoding="utf-8"))
     html = html.replace("__SCRIPT__", (FOLDER / "src/presentation.js").read_text(encoding="utf-8"))
-    html = html.replace("__FONT__", font).replace("__INITIAL_SCREEN__", screens["appraisal"])
+    html = html.replace("__FONT__", font).replace("__INITIAL_SCREEN__", screens["explore"])
     html = html.replace("__SCREENS__", json.dumps(screens, ensure_ascii=False))
     target = FOLDER / "index.html"
     target.write_text(html, encoding="utf-8")

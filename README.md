@@ -211,4 +211,4 @@ docs/                   기능·구조·운영·제품 전략·포트폴리오
 | [운영](docs/operations.md) | 배포·백업·복구·오류 추적·DB 이미지 교체 |
 | [인수인계](docs/project-handoff.md) | 현재 구현 상태와 날짜별 검증 기록 |
 | [제품 전략](docs/product-strategy.md) | 출시 범위·단계별 완료 기준 |
-| [발표 자료](docs/portfolio/README.md) | 포트폴리오 HTML 원본·생성기 (2026-09-08 검증 스냅샷 — AVM 모델 운영 연결 이전 내용) |
+| [발표 자료](docs/portfolio/README.md) | 포트폴리오 HTML 원본·생성기 (2026-12-19 갱신) |
