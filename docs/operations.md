@@ -147,10 +147,11 @@ CI는 보호된 `real_estate_test`에 가상 거래를 준비한 뒤 동일 브�
 - Spring(`ErrorReporting.kt`): 응답을 바꾸지 않는 예외 관찰기가 5xx·예상 밖 예외만 보낸다. 입력 오류·권한·없는 자료 등 4xx는 보내지 않는다.
   외부 공급자·분석 서비스 연결 실패(`ApiFailure` 5xx)는 경고, 그 밖의 예외는 오류 수준이다. 경로는 매핑 패턴(`/api/cases/{caseId}`)만 남긴다.
 - Python: API와 작업 실행기가 `api/error_tracking.py`로 같은 설정을 쓴다. 실행기의 작업 실패는 `logger.exception` 기록이 이벤트가 된다.
+  sentry-sdk 3부터 개인정보 설정은 `data_collection`이다(2026-12-19). 본문·헤더·쿠키·질의 문자열·사용자 정보·LLM 입출력·DB 쿼리·스택 변수를 모두 끈다.
 - 웹: `error.tsx`·`global-error.tsx`와 처리되지 않은 오류·Promise 거부를 `POST /api/client-errors`로 보낸다. 로그인 없이 받고 IP당 10분 30건으로 제한한다.
   브라우저에 Sentry SDK·DSN을 두지 않으므로 CSP를 `'self'`로 유지하고 광고 차단기에 막히지 않는다. 대신 스택은 압축된 번들 기준이다.
   경로의 숫자·긴 ID와 질의 문자열, 문구의 이메일은 가린다. DSN이 없으면 Spring 로그에 `화면 오류 보고` 한 줄로 남는다.
-- 요청 본문·쿠키·IP는 보내지 않는다(`send_default_pii=False`와 같은 원칙).
+- 요청 본문·쿠키·IP는 보내지 않는다(Spring `isSendDefaultPii = false`, Python `data_collection` 전부 끔). 회귀는 Kotlin `ErrorReportingTest`, Python `tests/test_error_tracking.py`.
 
 **운영 알림:** `operations-monitor`가 `/ready`와 같은 점검(DB·법정동 기준정보·Redis·실행기·대기열·Spring)과 정기 백업 기록
 (`backups/backup-status.json`의 실패·26시간 무성공)을 `OPS_ALERT_WEBHOOK_URL`로 보낸다. 같은 문제 조합이 2회(약 30초) 연속돼야 보내고,
@@ -164,6 +165,8 @@ CI는 보호된 `real_estate_test`에 가상 거래를 준비한 뒤 동일 브�
 nonce 방식은 모든 화면을 요청마다 동적 렌더링으로 바꾸므로 쓰지 않고 `script-src`에 `'unsafe-inline'`을 둔다.
 Caddy는 API를 포함한 공통 헤더와 서버 이름 제거를 맡고, HTTPS인 `Caddyfile`·`Caddyfile.api`만 HSTS(1년, 하위 도메인 제외)를 붙인다.
 의존성 갱신은 `.github/dependabot.yml`이 주 1회(Actions는 월 1회) 묶음 PR로 연다. 가격 모델·임베딩 관련 Python 패키지 PR은 평가를 다시 확인한 뒤 병합한다.
+주 버전 PR은 CI 통과만으로 병합하지 않는다 — CI에 없는 설정(예: `SENTRY_DSN`)에서만 실행되는 경로가 있다. 설치 불가능하거나 빌드가 깨지는 버전은
+제외 규칙과 사유를 남긴다(현재 `sqlalchemy>=2.1`·`uuid_utils>=1`·`playwright>=1.65`, 이유는 파일 주석).
 
 검증(2026-11-11 로컬): Kotlin 단위 59건·Testcontainers 통합 27건(오류 보고 판정·경로 정규화·접수/거부·기존 응답 상태 유지 포함),
 Python 알림·운영 13건, 프론트 타입·린트·빌드, Caddy 설정 3종 `caddy validate`. 로컬 Docker 교체 후 `/ready` 정상, 화면·API 응답 헤더,
