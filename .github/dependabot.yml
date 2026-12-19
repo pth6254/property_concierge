@@ -62,6 +62,12 @@ updates:
     ignore:
       - dependency-name: "sqlalchemy"
         versions: [">=2.1"]
+      # uuid_utils 1.x는 langchain-core·langsmith가 요구하는 0.x 범위와 충돌해 설치가 불가능하다(2026-12 PR #41). 두 패키지가 1.x를 허용하면 해제한다.
+      - dependency-name: "uuid_utils"
+        versions: [">=1"]
+      # playwright 1.66은 Docker 이미지의 playwright install --with-deps 단계가 exit 127로 실패한다(2026-12 PR #44). 원인을 확인하고 해제한다.
+      - dependency-name: "playwright"
+        versions: [">=1.65"]
 
   - package-ecosystem: github-actions
     directory: /
